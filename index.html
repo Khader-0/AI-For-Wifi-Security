@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI for Wireless Network Security</title>
+  <link rel="icon" type="image/png" href="images/favico.png" />
+
+  <!-- SEO: Primary meta tags -->
+  <meta name="title" content="AI for Wireless Network Security" />
+  <meta name="description" content="A technical overview of how Artificial Intelligence (ML/DL/LLMs) supports wireless network security: detecting vulnerabilities, discovering attacks, reducing noise, and accelerating remediation. Prepared by Khader M Khudair — Student 120191118." />
+  <meta name="keywords" content="AI, wireless security, machine learning, deep learning, LLM, Wi-Fi, rogue AP, NDR, WIDS, anomaly detection, IoT security, SOC, SOAR" />
+  <meta name="author" content="Khader M Khudair" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- SEO: Open Graph / Facebook / WhatsApp / LinkedIn link preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="AI for Wireless Network Security" />
+  <meta property="og:description" content="How AI, ML, and LLMs detect and remediate wireless security threats — rogue APs, auth abuse, IoT risks, and more. By Khader M Khudair." />
+  <meta property="og:image" content="images/kali-aircrack-ng.png" />
+  <meta property="og:image:alt" content="AI for Wireless Network Security preview" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- SEO: Twitter / X card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI for Wireless Network Security" />
+  <meta name="twitter:description" content="How AI, ML, and LLMs detect and remediate wireless security threats — rogue APs, auth abuse, IoT risks, and more. By Khader M Khudair." />
+  <meta name="twitter:image" content="images/kali-aircrack-ng.png" />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ["ui-sans-serif", "system-ui", "Segoe UI", "Roboto", "Arial"] }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-slate-950 text-slate-100 antialiased">
+  <!-- Background glow -->
+  <div class="pointer-events-none fixed inset-0">
+    <div class="absolute -top-40 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-cyan-500/15 blur-3xl"></div>
+    <div class="absolute bottom-0 right-0 h-[420px] w-[420px] rounded-full bg-emerald-500/10 blur-3xl"></div>
+  </div>
+
+  <main class="relative mx-auto max-w-6xl px-6 py-14">
+    <!-- Report Author Banner -->
+    <div class="mb-8 rounded-xl border border-slate-700 bg-slate-900/70 px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 backdrop-blur">
+      <!-- Avatar + Name -->
+      <div class="flex items-center gap-4">
+        <img src="images/me.jpg" alt="Khader M Khudair"
+             class="h-14 w-14 rounded-full object-cover ring-2 ring-cyan-400/50 shadow-lg" />
+        <div>
+          <p class="text-xs uppercase tracking-widest text-slate-500 mb-1">Report prepared by</p>
+          <p class="text-lg font-semibold text-slate-100">Khader M Khudair</p>
+          <p class="text-sm text-cyan-400 font-mono">120191118</p>
+        </div>
+      </div>
+      <!-- UCAS Logo -->
+      <div class="flex items-center gap-3">
+        <img src="images/ucas-simple.png" alt="UCAS Logo"
+             class="h-12 w-auto opacity-90" />
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="mb-12">
+      <div class="inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-4 py-2 text-cyan-200">
+        <span class="h-2 w-2 rounded-full bg-cyan-400"></span>
+        <span class="text-sm">AI • Wireless Network Security • Vulnerability Discovery & Response</span>
+      </div>
+
+      <h1 class="mt-5 text-4xl font-semibold tracking-tight sm:text-5xl">
+        AI tools for <span class="text-cyan-300">finding and fixing</span> wireless security issues
+      </h1>
+
+      <p class="mt-4 max-w-3xl text-slate-300">
+        A technical overview of how Artificial Intelligence (ML/DL/LLMs) supports wireless network security:
+        detecting vulnerabilities, discovering attacks, reducing noise, and accelerating remediation.
+      </p>
+
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href="#overview"
+           class="btn-primary inline-flex items-center justify-center rounded-xl bg-cyan-500 px-5 py-3 font-medium text-slate-950 shadow-lg shadow-cyan-500/20">
+          Read overview
+        </a>
+        <a href="#toolkit"
+           class="btn-secondary inline-flex items-center justify-center rounded-xl border border-slate-700 bg-slate-900/60 px-5 py-3 font-medium text-slate-100">
+          AI toolkit
+        </a>
+        <a href="#workflow"
+           class="btn-secondary inline-flex items-center justify-center rounded-xl border border-slate-700 bg-slate-900/60 px-5 py-3 font-medium text-slate-100">
+          Typical workflow
+        </a>
+      </div>
+
+      <div class="mt-6 rounded-2xl border border-slate-800 bg-slate-900/40 p-5 text-sm text-slate-300">
+        <span class="font-semibold text-slate-100">Scope note:</span>
+        This page is defensive and intended for authorized security work (enterprise Wi-Fi, IoT, campus WLAN).
+        It does not provide step-by-step attack instructions.
+      </div>
+    </header>
+
+    <!-- Overview -->
+    <section id="overview" class="mb-14">
+      <h2 class="text-2xl font-semibold">Why AI matters in wireless security</h2>
+      <div class="mt-5 grid gap-4 lg:grid-cols-3">
+        <article class="panel rounded-2xl border border-slate-800 bg-slate-900/40 p-5">
+          <h3 class="text-lg font-semibold">Wireless is “public by design”</h3>
+          <p class="mt-2 text-sm text-slate-300">
+            Wi-Fi traffic exists in the air. Anyone in range can observe beaconing and attempt
+            to interact. Security depends heavily on encryption, configuration, and continuous monitoring.
+          </p>
+        </article>
+
+        <article class="panel rounded-2xl border border-slate-800 bg-slate-900/40 p-5">
+          <h3 class="text-lg font-semibold">Rules alone don’t scale</h3>
+          <p class="mt-2 text-sm text-slate-300">
+            Traditional rule/signature systems are great for known patterns, but struggle with novel behavior,
+            complex environments, and noisy logs from many APs and clients.
+          </p>
+        </article>
+
+        <article class="panel rounded-2xl border border-slate-800 bg-slate-900/40 p-5">
+          <h3 class="text-lg font-semibold">AI adds behavioral detection</h3>
+          <p class="mt-2 text-sm text-slate-300">
+            ML/DL models learn baseline behavior and flag anomalies (sudden spikes, unusual roaming,
+            rogue devices/APs, suspicious auth patterns). LLMs help triage and remediation.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- What AI can do -->
+    <section class="mb-14">
+      <h2 class="text-2xl font-semibold">What AI can detect and help remediate</h2>
+
+      <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <article class="card rounded-2xl border border-slate-800 bg-slate-900/40 p-5">
+          <h3 class="text-lg font-semibold">Rogue AP / Evil Twin</h3>
+          <p class="mt-2 text-sm text-slate-300">
+            Detect look-alike SSIDs, suspicious BSSID changes, abnormal signal patterns, or unexpected
+            security capabilities compared to known infrastructure.
+          </p>
+          <p class="mt-3 text-xs text-slate-400">AI methods: anomaly detection, clustering, fingerprinting</p>
+        </article>
+
+        <article class="card rounded-2xl border border-slate-800 bg-slate-900/40 p-5">
+          <h3 class="text-lg font-semibold">Auth abuse & brute attempts</h3>
+          <p class="mt-2 text-sm text-slate-300">
+            Identify unusual authentication failures, repeated association attempts, and timing patterns
+            that diverge from normal client behavior.
+          </p>
+          <p class="mt-3 text-xs text-slate-400">AI methods: time-series models, thresholds + ML ensembles</p>
+        </article>
+
+        <article class="card rounded-2xl border border-slate-800 bg-slate-900/40 p-5">
+          <h3 class="text-lg font-semibold">Misconfigurations & weak posture</h3>
+          <p class="mt-2 text-sm text-slate-300">
+            Automatically flag risky settings (legacy modes, inconsistent encryption policy, open guest networks,
+            risky VLAN mappings) and recommend safer baselines.
+          </p>
+          <p class="mt-3 text-xs text-slate-400">AI methods: policy modeling, configuration scoring</p>
+        </article>
+
+        <article class="card rounded-2xl border border-slate-800 bg-slate-900/40 p-5">
+          <h3 class="text-lg font-semibold">IoT device risk</h3>
+          <p class="mt-2 text-sm text-slate-300">
+            Classify devices by behavior and traffic signatures, detect unexpected destinations,
+            and identify outliers that suggest compromise or misbehavior.
+          </p>
+          <p class="mt-3 text-xs text-slate-400">AI methods: device profiling, graph analytics</p>
+        </article>
+
+        <article class="card rounded-2xl border border-slate-800 bg-slate-900/40 p-5">
+          <h3 class="text-lg font-semibold">Lateral movement & MITM indicators</h3>
+          <p class="mt-2 text-sm text-slate-300">
+            Highlight suspicious ARP/DNS patterns, traffic detours, unusual gateway behavior,
+            or changes in client network relationships.
+          </p>
+          <p class="mt-3 text-xs text-slate-400">AI methods: graph anomaly detection, correlation</p>
+        </article>
+
+        <article class="card rounded-2xl border border-slate-800 bg-slate-900/40 p-5">
+          <h3 class="text-lg font-semibold">Alert reduction (triage)</h3>
+          <p class="mt-2 text-sm text-slate-300">
+            Cluster similar alerts, suppress duplicates, rank severity, and produce human-readable
+            incident summaries to speed up response.
+          </p>
+          <p class="mt-3 text-xs text-slate-400">AI methods: clustering, LLM summarization, scoring</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Toolkit -->
+    <section id="toolkit" class="mb-14">
+      <div class="mb-5 flex items-end justify-between gap-4">
+        <h2 class="text-2xl font-semibold">AI toolkit for wireless security</h2>
+        <p class="text-sm text-slate-400">Click a card to highlight it</p>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <article class="tool-card rounded-2xl border border-slate-800 bg-slate-900/40 p-5 backdrop-blur">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-semibold">AI-driven NDR</h3>
+            <span class="rounded-full bg-slate-800 px-3 py-1 text-xs text-slate-300">Detect</span>
+          </div>
+          <p class="mt-2 text-sm text-slate-300">
+            Network Detection & Response platforms that learn behavior and flag anomalies across WLAN traffic.
+          </p>
+          <ul class="mt-3 space-y-1 text-sm text-slate-400">
+            <li>• Behavioral baselines</li>
+            <li>• Anomaly + risk scoring</li>
+            <li>• Incident correlation</li>
+          </ul>
+        </article>
+
+        <article class="tool-card rounded-2xl border border-slate-800 bg-slate-900/40 p-5 backdrop-blur">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-semibold">Wireless IDS/IPS with ML</h3>
+            <span class="rounded-full bg-slate-800 px-3 py-1 text-xs text-slate-300">Prevent</span>
+          </div>
+          <p class="mt-2 text-sm text-slate-300">
+            Modern WIDS/WIPS enhanced with ML to reduce false positives and detect unseen patterns.
+          </p>
+          <ul class="mt-3 space-y-1 text-sm text-slate-400">
+            <li>• Rogue AP detection</li>
+            <li>• Auth anomaly detection</li>
+            <li>• Automated containment</li>
+          </ul>
+        </article>
+
+        <article class="tool-card rounded-2xl border border-slate-800 bg-slate-900/40 p-5 backdrop-blur">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-semibold">Device profiling for IoT</h3>
+            <span class="rounded-full bg-slate-800 px-3 py-1 text-xs text-slate-300">Classify</span>
+          </div>
+          <p class="mt-2 text-sm text-slate-300">
+            AI models that fingerprint devices by traffic behavior to spot unknown or risky endpoints.
+          </p>
+          <ul class="mt-3 space-y-1 text-sm text-slate-400">
+            <li>• Behavioral fingerprints</li>
+            <li>• Risk posture by category</li>
+            <li>• Segmentation recommendations</li>
+          </ul>
+        </article>
+
+        <article class="tool-card rounded-2xl border border-slate-800 bg-slate-900/40 p-5 backdrop-blur">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-semibold">LLM-assisted SOC workflows</h3>
+            <span class="rounded-full bg-slate-800 px-3 py-1 text-xs text-slate-300">Triage</span>
+          </div>
+          <p class="mt-2 text-sm text-slate-300">
+            LLMs summarize alerts, explain likely causes, suggest next checks, and generate remediation steps.
+          </p>
+          <ul class="mt-3 space-y-1 text-sm text-slate-400">
+            <li>• Alert summarization</li>
+            <li>• Playbook generation</li>
+            <li>• Knowledge base linking</li>
+          </ul>
+        </article>
+
+        <article class="tool-card rounded-2xl border border-slate-800 bg-slate-900/40 p-5 backdrop-blur">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-semibold">Attack-surface & config scoring</h3>
+            <span class="rounded-full bg-slate-800 px-3 py-1 text-xs text-slate-300">Harden</span>
+          </div>
+          <p class="mt-2 text-sm text-slate-300">
+            AI checks configs against best-practice baselines (encryption policy, guest isolation, VLAN mapping).
+          </p>
+          <ul class="mt-3 space-y-1 text-sm text-slate-400">
+            <li>• Drift detection</li>
+            <li>• Policy compliance</li>
+            <li>• Hardening recommendations</li>
+          </ul>
+        </article>
+
+        <article class="tool-card rounded-2xl border border-slate-800 bg-slate-900/40 p-5 backdrop-blur">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-semibold">Auto-response orchestration</h3>
+            <span class="rounded-full bg-slate-800 px-3 py-1 text-xs text-slate-300">Respond</span>
+          </div>
+          <p class="mt-2 text-sm text-slate-300">
+            SOAR-style automation to isolate devices, enforce policy, and open tickets with evidence attached.
+          </p>
+          <ul class="mt-3 space-y-1 text-sm text-slate-400">
+            <li>• Quarantine / NAC actions</li>
+            <li>• Change-control workflows</li>
+            <li>• Audit-ready reporting</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Typical workflow -->
+    <section id="workflow" class="mb-14">
+      <h2 class="text-2xl font-semibold">Typical AI-driven wireless security workflow</h2>
+
+      <div class="mt-5 grid gap-4 lg:grid-cols-3">
+        <div class="step rounded-2xl border border-slate-800 bg-slate-900/40 p-5">
+          <p class="text-sm text-cyan-300">01 • Observe</p>
+          <h3 class="mt-1 text-lg font-semibold">Collect telemetry</h3>
+          <p class="mt-2 text-sm text-slate-300">
+            Gather WLAN events and network flows (AP telemetry, auth logs, DHCP/DNS, roaming events).
+            Build a clean baseline of “normal”.
+          </p>
+          <p class="mt-3 text-xs text-slate-400">Outputs: baseline profiles, device inventory, normal ranges</p>
+        </div>
+
+        <div class="step rounded-2xl border border-slate-800 bg-slate-900/40 p-5">
+          <p class="text-sm text-cyan-300">02 • Detect</p>
+          <h3 class="mt-1 text-lg font-semibold">Anomaly + risk scoring</h3>
+          <p class="mt-2 text-sm text-slate-300">
+            Use ML/DL to spot anomalies (rogue AP indicators, auth spikes, unusual destinations).
+            Correlate signals into incidents and rank severity.
+          </p>
+          <p class="mt-3 text-xs text-slate-400">Outputs: incidents, confidence scores, correlated evidence</p>
+        </div>
+
+        <div class="step rounded-2xl border border-slate-800 bg-slate-900/40 p-5">
+          <p class="text-sm text-cyan-300">03 • Remediate</p>
+          <h3 class="mt-1 text-lg font-semibold">Fix, harden, automate</h3>
+          <p class="mt-2 text-sm text-slate-300">
+            Apply mitigations (quarantine device, enforce WPA3 policy, disable risky settings),
+            and generate a report. Feed outcomes back into the model to reduce future noise.
+          </p>
+          <p class="mt-3 text-xs text-slate-400">Outputs: changes, tickets, post-incident learnings</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Challenges -->
+    <section class="mb-14">
+      <h2 class="text-2xl font-semibold">Limitations and challenges</h2>
+      <div class="mt-5 grid gap-4 sm:grid-cols-2">
+        <div class="panel rounded-2xl border border-slate-800 bg-slate-900/40 p-5">
+          <h3 class="text-lg font-semibold">False positives & data quality</h3>
+          <p class="mt-2 text-sm text-slate-300">
+            AI is only as good as its telemetry. Poor visibility, missing logs, or noisy environments can cause
+            false alerts. Baselines must be maintained and tuned.
+          </p>
+        </div>
+        <div class="panel rounded-2xl border border-slate-800 bg-slate-900/40 p-5">
+          <h3 class="text-lg font-semibold">Adversarial behavior</h3>
+          <p class="mt-2 text-sm text-slate-300">
+            Attackers can try to blend in. Defense improves by combining multiple signals (behavior + policy + identity)
+            and using robust correlation rather than a single detector.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Conclusion -->
+    <section class="mb-6">
+      <h2 class="text-2xl font-semibold">Conclusion</h2>
+      <div class="mt-4 rounded-2xl border border-slate-800 bg-slate-900/40 p-5 text-slate-300">
+        <p>
+          AI strengthens wireless security by shifting from purely rule-based detection to behavior-aware monitoring.
+          It helps identify rogue infrastructure, risky devices, and unusual authentication or traffic patterns,
+          then accelerates response with automation and LLM-assisted triage.
+        </p>
+        <p class="mt-3 text-sm text-slate-400">
+          Best results come from combining AI with strong fundamentals: WPA3 where possible, secure segmentation,
+          continuous patching, and clear incident response playbooks.
+        </p>
+      </div>
+    </section>
+
+    <footer class="border-t border-slate-900 pt-8 text-sm text-slate-400">
+      <p>
+        Defensive security content only. Use AI tooling and monitoring on networks you own or are authorized to manage.
+      </p>
+    </footer>
+  </main>
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script>
+    // Hero entrance
+    gsap.from("header > *", {
+      opacity: 0,
+      y: 18,
+      duration: 0.7,
+      ease: "power2.out",
+      stagger: 0.08
+    });
+
+    // Panels/cards stagger
+    gsap.from(".panel, .card", {
+      opacity: 0,
+      y: 16,
+      duration: 0.6,
+      ease: "power2.out",
+      stagger: 0.06,
+      delay: 0.15
+    });
+
+    // Toolkit cards
+    gsap.from(".tool-card", {
+      opacity: 0,
+      y: 18,
+      duration: 0.6,
+      ease: "power2.out",
+      stagger: 0.06,
+      delay: 0.2
+    });
+
+    // Steps
+    gsap.from(".step", {
+      opacity: 0,
+      y: 16,
+      duration: 0.6,
+      ease: "power2.out",
+      stagger: 0.08,
+      delay: 0.25
+    });
+
+    // Click highlight effect + hover micro motion
+    const cards = document.querySelectorAll(".tool-card");
+    cards.forEach(card => {
+      card.style.cursor = "pointer";
+      card.addEventListener("click", () => {
+        cards.forEach(c => c.classList.remove("ring-2","ring-cyan-400/70","border-cyan-400/30"));
+        card.classList.add("ring-2","ring-cyan-400/70","border-cyan-400/30");
+        gsap.fromTo(card, { scale: 0.98 }, { scale: 1, duration: 0.18, ease: "power2.out" });
+      });
+
+      card.addEventListener("mouseenter", () => {
+        gsap.to(card, { y: -4, duration: 0.18, ease: "power2.out" });
+      });
+      card.addEventListener("mouseleave", () => {
+        gsap.to(card, { y: 0, duration: 0.18, ease: "power2.out" });
+      });
+    });
+  </script>
+</body>
+</html>
